@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Marvin V. Baumann
 # SPDX-License-Identifier: MIT
-"""Release metadata: the version and the repository URL agree across pyproject.toml, CITATION.cff and .zenodo.json."""
+"""Release metadata: version, repository and documentation URLs agree across pyproject.toml, CITATION.cff,
+.zenodo.json and mkdocs.yml."""
 
 import json
 import re
@@ -29,11 +30,14 @@ def test_versions_agree():
     assert project["version"] == str(citation["version"]) == zenodo["version"] == fallback.group(1)
 
 
-def test_repository_url_agrees_and_is_set():
+def test_project_urls_point_to_the_repository_and_the_documentation_site():
     urls = tomllib.loads(_read("pyproject.toml"))["project"]["urls"]
     citation = yaml.safe_load(_read("CITATION.cff"))
+    site_url = re.search(r"^site_url:\s*(\S+)", _read("mkdocs.yml"), re.MULTILINE)
+    assert site_url is not None
     assert urls["Homepage"] == citation["repository-code"]
-    assert all(u.startswith(citation["repository-code"]) for u in urls.values())
+    assert urls["Documentation"] == site_url.group(1)
+    assert all(u.startswith(citation["repository-code"]) for name, u in urls.items() if name != "Documentation")
     assert "<" not in citation["repository-code"] and "OWN" + "ER" not in urls["Homepage"]
 
 
