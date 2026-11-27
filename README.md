@@ -7,7 +7,7 @@ such as lane changing, car following or merging, on public datasets or on their 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![CI](https://github.com/baumarv/trajlab/actions/workflows/ci.yml/badge.svg)](https://github.com/baumarv/trajlab/actions/workflows/ci.yml)
-<!-- DOI badge: DOI follows -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24591028.svg)](https://doi.org/10.5281/zenodo.24591028)
 
 <!-- author's text, do not edit -->
 During my PhD at the Karlsruhe Institute of Technology (KIT), [Institute for Transport Studies (IfV)](https://www.ifv.kit.edu/), I have spent
@@ -264,8 +264,9 @@ aggregated numbers (for example quantiles and histogram counts).
 
 ## Documentation
 
-The documentation is written in Markdown in [docs/](docs/index.md) and can be built as a website with MkDocs
-(`pip install ".[docs]"`, then `mkdocs serve`). A good reading order after the quickstart:
+The documentation is online at [baumarv.github.io/trajlab](https://baumarv.github.io/trajlab/). It is written in
+Markdown in [docs/](docs/index.md) and can also be built locally with MkDocs (`pip install ".[docs]"`, then
+`mkdocs serve`). A good reading order after the quickstart:
 
 1. [Example: lane changes on NGSIM](docs/examples/ngsim_lane_changes.md), a complete run on public data.
 2. [Adapting the configuration to a dataset](docs/adapting_configuration.md), what to check for new data.

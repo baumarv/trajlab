@@ -39,7 +39,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/baumarv/trajlab"
-Documentation = "https://github.com/baumarv/trajlab/tree/main/docs"
+Documentation = "https://baumarv.github.io/trajlab/"
 Issues = "https://github.com/baumarv/trajlab/issues"
 
 [project.optional-dependencies]

@@ -4,6 +4,7 @@ title: "trajlab: post-processing and analysis of drone-based vehicle trajectorie
 type: software
 version: 2.0.0
 date-released: 2026-11-27
+doi: 10.5281/zenodo.24591028
 license: MIT
 repository-code: "https://github.com/baumarv/trajlab"
 authors:
