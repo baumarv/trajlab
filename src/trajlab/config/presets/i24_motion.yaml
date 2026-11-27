@@ -1,0 +1,44 @@
+# I-24 MOTION (Gloudemans et al. 2023; pole cameras along a 4-mile freeway, 25 Hz, road coordinates from the
+# provider), for the main carriageway: lane assignment of the provider's fragments. Run it through
+# trajlab.datasets.i24.run_i24motion, which prepares the positions first (fragments of the other carriageway removed,
+# lateral error per camera corrected, ramps and auxiliary lanes set apart, docs/datasets/i24_motion.md), with four
+# main lanes and no auxiliary-lane zones.
+# No perspective correction: the positions are ground positions of the provider's camera-to-road mapping, and there
+# is no per-class offset model for oblique views (the class dependence measured per camera is 0.1-0.2 m).
+# The pipeline's stitching step stays off: the provider's fragments are kept as they are. Linking them is
+# experimental and runs before the pipeline (key dataset below).
+# Conflict resolution off (lanes.hmm.max_conflict_iterations = 0): on fragmented data with camera-dependent
+# longitudinal errors, overlaps of two tracks in one lane are mostly duplicates of one vehicle at a hand-over or
+# longitudinal errors, and re-assigning one of them to a neighbouring lane would create label changes.
+# Kinematics (Montanino & Punzo, 25 Hz), lane geometry (restricted GMM), HMM lane assignment, lane-change detection
+# and surroundings run as by default; the alignment does not run (below).
+
+# Options of run_i24motion (trajlab.datasets.i24.I24MotionOptions), applied before the pipeline:
+# stitching: none (the provider's fragments) or experimental (trajlab.experimental.i24_stitching, parameter set
+# N2v3_K: links within 5 s, flagged low_speed_link below 5 m/s; its API and results may change);
+# table: reference (the shipped lateral table of the window's traffic state, INCEPTION v1.0, November 2022) or
+# estimate (estimated on the window).
+dataset:
+  stitching: none
+  table: reference
+perspective:
+  correction: none
+# Alignment off: the lateral error is corrected per camera section before the run. The alignment smooths along the
+# road and would put back part of the camera steps (on 2022-11-22 eastbound the 95th percentile of the lane-centre
+# deviation was 0.38 m with it and 0.22 m without).
+alignment:
+  enabled: false
+stitching:
+  enabled: false
+  stages: overlap
+  bridge_joints: true
+kinematics:
+  frame_rate: 25.0
+lanes:
+  n_main_lanes: 4
+  gmm_model: restricted
+  assignment_method: hmm
+  hmm:
+    conflict_damping: true
+    max_conflict_iterations: 0
+    min_aux_zone_m: 50.0

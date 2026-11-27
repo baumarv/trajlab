@@ -1,0 +1,24 @@
+name: i24_wb_mm59_28
+dataset: i24motion
+description: 'I-24 MOTION WB on-ramp at MM 59.28 (wb_BR_on): ending acceleration lane,
+  classified from the data.'
+lane_source: pipeline
+direction: wb
+type: acceleration_lane_drop
+zone_mm:
+- 59.3
+- 59.16
+visible_from_mm: 59.3
+lane_end_mm: 59.16
+documented_lane_end_mm: 59.09
+evidence:
+  merge_share: 0.888
+  stay_share: 0.112
+  main_to_aux_share: 0.009
+  n_entering: 749
+  free_hour: 09:00
+pipeline:
+  lanes:
+    n_main_lanes: 4
+  kinematics:
+    frame_rate: 25.0

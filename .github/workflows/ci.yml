@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pip install "pydoclint>=0.12" "interrogate>=1.7"
+      - run: ruff check --select D src/trajlab
+      - run: pydoclint src/trajlab
+      - run: interrogate src/trajlab
+
+  types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .[dev,viz]
+      - run: mypy src/trajlab applications/ant2027/reproduce.py
+
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python-version: "3.14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install .[dev]
+      - run: pytest -q
+      # the quickstart draws a figure; README: "[viz]" is enough for it
+      - run: pip install .[viz]
+      - name: Quickstart
+        run: python examples/quickstart.py

@@ -1,0 +1,15 @@
+name: ngsim_i80
+dataset: ngsim
+description: >-
+  NGSIM I-80 eastbound, Emeryville (CA): six main lanes (provider lanes 1-6, including a high-occupancy vehicle
+  lane) and the on-ramp lane (provider lane 7), about 500 m (NGSIM I-80 metadata documentation). For the preset
+  ngsim.
+source: lane count and ramp from the NGSIM I-80 metadata documentation; zone extent from the data
+lane_source: pipeline
+pipeline:
+  lanes:
+    n_main_lanes: 6
+    auxiliary_lane_zones:
+      # Provider lane 7, the on-ramp: 1 % and 99 % quantiles of pos_lon of its samples in the 4:00-4:15 pm period
+      # (101.0 m, 202.0 m; the same rule as attrs["auxiliary_lane_zones"] of read_ngsim).
+      - {lon_start: 101.0, lon_end: 202.0, kind: on_ramp}

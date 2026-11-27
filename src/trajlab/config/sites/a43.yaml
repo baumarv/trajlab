@@ -1,0 +1,11 @@
+name: a43
+dataset: a43
+description: RWTH A43 Muenster, direction East -> West (the only one with an on-ramp; West -> East has an exit).
+source: site configuration of the merging study
+lane_source: pipeline
+file: DroneDataEastToWestCSV_220725.csv
+pipeline:
+  lanes:
+    n_main_lanes: 2
+    auxiliary_lane_zones:
+      - {lon_start: 0.0, lon_end: 505.0, kind: acceleration}

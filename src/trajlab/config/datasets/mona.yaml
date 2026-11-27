@@ -1,0 +1,15 @@
+# Dataset file: MONA merge. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: mona
+name: MONA merge
+reader: mona
+env: TRAJLAB_MONA_DIR
+country: DE
+frame_rate_hz: 25.0
+lane_source: lane_drop
+sites:
+- mona_merge
+speed_limit:
+  value: 100
+  unit: km/h
+licence: see provider

@@ -1,0 +1,15 @@
+# Dataset file: RWTH A43 Muenster. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: a43
+name: RWTH A43 Muenster
+reader: a43
+env: TRAJLAB_A43_DIR
+country: DE
+frame_rate_hz: 10.0
+lane_source: pipeline
+sites:
+- a43
+speed_limit:
+  value: 120
+  unit: km/h
+licence: on request

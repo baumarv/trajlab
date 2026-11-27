@@ -1,0 +1,34 @@
+# NGSIM I-80 and US-101 (oblique roadside cameras, positions already road-aligned). Starts from roadside_camera (no
+# perspective correction, restricted GMM, HMM with damped conflict resolution) and adapts it to three properties of
+# the data. Use it with a site file: load_preset("ngsim", site=site_pipeline_config("ngsim_i80")) or "ngsim_us101".
+# Experimental: not yet evaluated on NGSIM time periods other than those it was derived on; opt-in, roadside_camera
+# stays the recommended preset for NGSIM.
+_status: experimental
+
+# Off, not a longer edge freeze: NGSIM gives Local_X, the distance from the left road edge in the direction of travel
+# (NGSIM metadata documentation), so pos_lat is already road-aligned and the lane centres run parallel to the section.
+# The alignment would only estimate the road edge again from the 5 % quantile per 10 m bin; where a bin has few
+# samples (at the section start), that estimate bends the lanes. edge_freeze_m of about 50 m would only hide this at
+# the start, so it is no substitute.
+alignment:
+  enabled: false
+
+lanes:
+  gmm_model: restricted
+  assignment_method: hmm
+  # Off: in dense queues the oblique camera views make the positions of neighboring vehicles overlap, and the
+  # cross-vehicle conflict resolution then moves vehicles across several lanes while their lateral position stays at
+  # one lane centre (docs/limitations.md, "Lane assignment").
+  resolve_conflicts: false
+  hmm:
+    conflict_damping: true
+    min_aux_zone_m: 50.0
+
+lane_change:
+  # Rule: the 95th percentile of |v_lat| of the lane keepers (vehicles without a label change over their whole
+  # trajectory), smoothed as the detector smooths it (analysis.quality.lateral_speed_noise), per site, rounded to
+  # 0.05 m/s; where the sites differ, the larger value holds for both. Measured with this preset at 0.1 m/s on the
+  # vehicles entering in the first 5 minutes of I-80 4:00-4:15 pm (0.274 m/s, 407 lane keepers) and US-101
+  # 7:50-8:05 am (0.332 m/s, 566 lane keepers): 0.25 and 0.35 m/s, so 0.35 m/s. At 0.1 m/s, 31 % and 42 % of the
+  # lane-keeper samples lie above the threshold.
+  lat_speed_threshold_mps: 0.35

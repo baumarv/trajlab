@@ -1,0 +1,15 @@
+# Dataset file: Ubiquitous Traffic Eyes. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: ute
+name: Ubiquitous Traffic Eyes
+reader: ute
+env: TRAJLAB_UTE_DIR
+country: CN
+frame_rate_hz: 30.0
+lane_source: provider
+sites:
+- ute
+speed_limit:
+  value: 130
+  unit: km/h
+licence: open (internal use only, no derived tables in the repository)

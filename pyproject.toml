@@ -1,0 +1,152 @@
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trajlab"
+version = "2.0.0"
+description = "Post-processing of drone-based vehicle trajectories: road coordinates, perspective correction, kinematics, lane geometry and consistent lane assignment."
+readme = "README.md"
+authors = [
+    { name = "Marvin V. Baumann", email = "marvin.baumann@kit.edu" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["vehicle trajectories", "drone data", "lane assignment", "perspective correction", "traffic"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "geopandas>=1.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "shapely>=2.0",
+    "networkx>=3.0",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/baumarv/trajlab"
+Documentation = "https://github.com/baumarv/trajlab/tree/main/docs"
+Issues = "https://github.com/baumarv/trajlab/issues"
+
+[project.optional-dependencies]
+# readers of spreadsheet-based datasets (Ubiquitous Traffic Eyes) and parquet caches
+readers = ["openpyxl", "pyarrow"]
+# figures of the ANT 2027 paper; kaleido needs a local Chrome/Chromium for static export
+plots = ["matplotlib", "plotly>=6.6", "kaleido>=1.2"]
+# figures of the analysis tables (trajlab.visualization)
+viz = ["matplotlib"]
+# merge explorer dashboard (trajlab.visualization.dashboards)
+apps = ["dash", "plotly>=6.6"]
+dev = ["ruff", "pytest", "pyarrow", "openpyxl", "mypy", "pandas-stubs<3.1", "types-PyYAML", "pydoclint>=0.12", "interrogate>=1.7", "pre-commit"]
+# API documentation (mkdocs, built from the docstrings)
+docs = ["mkdocs", "mkdocs-material", "mkdocstrings[python]", "markdown-exec==1.12.6"]
+# flexible learner of the car-following analysis (not needed by the pipeline)
+analysis = ["scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["trajlab*"]
+
+[tool.setuptools.package-data]
+trajlab = ["py.typed", "config/presets/*.yaml", "config/sites/*.yaml", "config/datasets/*.yaml", "config/analysis/*.yaml",
+           "datasets/i24/data/*", "experimental/i24_stitching/data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow and not plots'"
+markers = [
+    "slow: takes more than a few seconds; deselected by default, run with -m slow",
+    "external_data: needs a dataset outside the repo (TRAJLAB_DLRHT_DIR / TRAJLAB_A39_DIR); skipped when the variable is unset",
+    "plots: exports diagnostic plots (needs the 'plots' extra); deselected by default, run with -m plots",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["docs/build", "internal"]  # archived studies, not maintained
+
+[tool.ruff.lint]
+# pycodestyle errors/warnings, pyflakes and pydocstyle (Google convention).
+select = ["E", "W", "F", "D", "ICN002"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# the package is imported as "import trajlab" or "from trajlab.<package> import <name>", never with the alias "tp"
+[tool.ruff.lint.flake8-import-conventions.banned-aliases]
+"trajlab" = ["tp"]
+
+[tool.ruff.lint.per-file-ignores]
+# test functions need no docstrings (helpers and fixtures do)
+"tests/**/test_*.py" = ["D"]
+# docstrings not converted: archived-style paper step scripts (applications/*/steps, text_numbers) and the doc
+# generator; reproduce.py, _boot.py, tools, examples, test helpers and the whole package follow the Google convention
+"applications/*/steps/**" = ["D"]
+"applications/*/text_numbers/**" = ["D"]
+"docs/scripts/*.py" = ["D"]
+# Package __init__ files re-export the public API; their imports are used by callers.
+"__init__.py" = ["F401"]
+# star re-export of the former single-module packages; __all__ lists the names of the source module
+"src/trajlab/processing/{kinematics,stitching}/__init__.py" = ["F401", "F405"]
+# application steps: long report and LaTeX strings
+"applications/**" = ["E501", "E402"]  # E402: sibling steps are imported after the sys.path setup
+# the reader registry re-exports the dataset modules with star imports
+"src/trajlab/io/readers/__init__.py" = ["F401", "F403", "F405"]
+# Missing __init__ docstring (pydocstyle): the constructor arguments are documented in the class docstring
+# (Google style; pydoclint DOC301 rejects a separate __init__ docstring). A per-file ignore, so that it also holds
+# for "ruff check --select D".
+"src/trajlab/**" = ["D107"]
+
+# Docstring sections against the signatures and bodies (Google style). Types are in the signatures, not in the
+# docstrings. Run from the repository root: pydoclint src/trajlab
+# A "Raises" entry for an exception that a callee raises (e.g. load_preset -> preset_dict) is kept, with a sentence
+# naming the callee, and marked with "# noqa: DOC502" (or DOC503) after the closing quotes of that docstring.
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+skip-checking-short-docstrings = false
+# private helpers (leading underscore) need a one-line docstring only (checked by ruff D and interrogate)
+skip-checking-private-functions = true
+native-mode-noqa-location = "docstring"
+
+# Docstring coverage of the package: interrogate src/trajlab
+[tool.interrogate]
+fail-under = 100
+ignore-init-method = true  # documented in the class docstring
+ignore-magic = true
+ignore-private = true
+ignore-nested-functions = true
+ignore-overloaded-functions = true  # typing.overload stubs; the implementation carries the docstring
+verbose = 1
+color = false
+
+[tool.mypy]
+python_version = "3.12"  # lowest version the installed numpy (2.5) stubs fully support; the package runs on >=3.11
+files = ["src/trajlab", "applications/ant2027/reproduce.py"]
+mypy_path = "src"
+explicit_package_bases = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+# third-party libraries without type information
+[[tool.mypy.overrides]]
+module = ["geopandas.*", "shapely.*", "scipy.*", "sklearn.*", "plotly.*", "dash.*", "pyarrow.*", "kaleido.*", "openpyxl.*", "threadpoolctl.*", "networkx.*"]
+ignore_missing_imports = true

@@ -1,0 +1,18 @@
+{
+  "_comment": "ANT 2027: exclusions applied to all paper measures; every table is also reported without them. Evaluation only, the pipeline output is not changed.",
+  "zones": [
+    {
+      "recording": "site2_r03",
+      "direction": "pos",
+      "s_from_m": 940.0,
+      "s_to_m": 1040.0,
+      "reason": "joint bend of all car lane centres (lane 1 +1.7 m, lane 3 +1.0 m within 50 m) and position jumps of 5-9 m in 0.1 s at a camera seam (M1.4)"
+    }
+  ],
+  "off_lane": {
+    "enabled": true,
+    "beyond_outer_lane_centre_m": 1.875,
+    "bin_m": 50.0,
+    "reason": "vehicles whose median lateral position lies more than half a lane width outside the outermost car lane centre (hard shoulder; site1b_r04 / site1b_r05 dir1: slow vehicles on the shoulder at night) are not part of the lane traffic (M1.1)"
+  }
+}

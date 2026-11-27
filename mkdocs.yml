@@ -1,0 +1,62 @@
+site_name: trajlab
+site_description: Post-processing of drone-based vehicle trajectories
+docs_dir: docs
+site_dir: site
+strict: true
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Configuration: configuration.md
+  - Readers: readers.md
+  - Adapting the configuration to a dataset: adapting_configuration.md
+  - Using single processing steps: single_steps.md
+  - "Example: lane changes on NGSIM": examples/ngsim_lane_changes.md
+  - "Dataset: I-24 MOTION": datasets/i24_motion.md
+  - Experimental:
+      - "I-24 stitching": experimental/i24_stitching.md
+  - Output format: output_format.md
+  - Method: method.md
+  - Limitations: limitations.md
+  - Glossary: glossary.md
+  - Contributing:
+      - Code style: contributing/code-style.md
+  - Pipeline steps:
+      - pipeline/00_overview.md
+  - API:
+      - api/index.md
+      - api/config.md
+      - api/io.md
+      - api/processing.md
+      - api/analysis.md
+      - api/visualization.md
+      - api/datasets.md
+      - api/experimental.md
+      - api/core.md
+markdown_extensions:
+  # code fences inside lists, and the fences of markdown-exec
+  - pymdownx.superfences
+plugins:
+  - search
+  # runs the code blocks marked exec="on" (docs/single_steps.md) during the build
+  - markdown-exec
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            # only the public API: the names in a module's __all__ (modules without __all__: names without a leading
+            # underscore, not imported ones)
+            filters: public
+            # the constructor arguments are documented in the class docstring
+            merge_init_into_class: true
+not_in_nav: |
+  pipeline/*.md
+  model_names.md
+exclude_docs: |
+  scripts/

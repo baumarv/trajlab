@@ -1,0 +1,15 @@
+# Dataset file: INTERACTION DR_CHN_Merging_ZS. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: interaction
+name: INTERACTION DR_CHN_Merging_ZS
+reader: interaction
+env: TRAJLAB_INTERACTION_DIR
+country: CN
+frame_rate_hz: 10.0
+lane_source: map
+sites:
+- interaction_zs
+speed_limit:
+  value: 120
+  unit: km/h
+licence: non-commercial, no redistribution

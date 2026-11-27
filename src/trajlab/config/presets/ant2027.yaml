@@ -1,0 +1,86 @@
+# ANT 2027 paper chain, pinned: identical to drone_hgv_paper, with every option whose library default may change
+# set explicitly to its published value (Montanino & Punzo 0.5 Hz order 1, conditional end cut of 2 s (acts only on
+# outlier accelerations), no alternative reconstruction, road-edge alignment on). Reproduces the published ANT chain
+# bit-identically and must stay so when defaults change.
+
+perspective:
+  correction: class_offset_empirical_view
+  view_robust_reading: true
+stitching:
+  enabled: true
+  stages:
+  - max_gap_sec: 2.0
+    base_x_error_m: 1.0
+    max_accel_x: 2.0
+    max_decel_x: 6.0
+    base_y_error_m: 0.5
+    max_vy_m_per_s: 0.2
+    max_len_error_m: 1.0
+    y_weight: 10.0
+    absolute_max_lateral_m: 5.0
+  - max_gap_sec: 5.0
+    base_x_error_m: 2.0
+    max_accel_x: 2.0
+    max_decel_x: 3.5
+    base_y_error_m: 1.0
+    max_vy_m_per_s: 0.5
+    max_len_error_m: 2.0
+    y_weight: 6.0
+    absolute_max_lateral_m: 5.0
+  - max_gap_sec: 8.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.75
+    max_decel_x: 1.0
+    base_y_error_m: 1.5
+    max_vy_m_per_s: 1.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 5.0
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+  - max_gap_sec: 11.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.75
+    max_decel_x: 1.0
+    base_y_error_m: 1.5
+    max_vy_m_per_s: 1.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 2.5
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+  - max_gap_sec: 16.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.5
+    max_decel_x: 1.0
+    base_y_error_m: 0.75
+    max_vy_m_per_s: 0.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 1.5
+    speed_weight: 1.0
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+kinematics:
+  mp:
+    trim_track_ends_sec: 2.0
+    lowpass_cutoff_hz: 0.5
+    lowpass_order: 1
+    filter_padlen_sec: null
+    edge_method: pad
+    trim_track_ends_fixed_sec: null
+  method: montanino_punzo
+  reconstruction: null
+  spatial_correction: null
+lanes:
+  assignment_method: hmm
+  hmm:
+    conflict_damping: true
+    min_aux_zone_m: 50.0
+resampling:
+  rate_hz: null
+alignment:
+  enabled: true

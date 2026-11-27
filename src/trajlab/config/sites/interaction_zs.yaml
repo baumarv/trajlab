@@ -1,0 +1,22 @@
+name: interaction_zs
+dataset: interaction
+description: >-
+  INTERACTION DR_CHN_Merging_ZS, both carriageways. Direction -1: on-ramp into the rightmost of three lanes (taper
+  at x = 1064 in map coordinates); direction +1: an auxiliary lane ending at x = 1110 next to two lanes. Lanes from
+  the lanelet map: the lanelet each sample lies in and the lane its chain belongs to (0 = auxiliary lane).
+source: site configuration of the merging study
+lane_source: map
+map: maps/DR_CHN_Merging_ZS.osm_xy
+track_folder: recorded_trackfiles/DR_CHN_Merging_ZS
+base_timestamp: "2019-01-01"
+n_main_lanes: {"-1": 3, "1": 2}
+lanes:
+  "-1":
+    0: [30041, 30044, 30025, 30036]
+    1: [30043, 30032, 30024, 30031, 30035, 30034, 30033]
+    2: [30030, 30038, 30014, 30026, 30015, 30045, 30046, 30047]
+    3: [30048, 30027, 30020, 30013, 30012, 30011, 30010, 30009]
+  "1":
+    0: [30006, 30003, 30001, 30017, 30021, 30028]
+    1: [30007, 30004, 30040, 30016, 30022, 30023, 30037, 30018]
+    2: [30008, 30005, 30002, 30000, 30039, 30029, 30042, 30019]

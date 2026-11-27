@@ -1,0 +1,60 @@
+# Thresholds of the event-level data-quality gate (trajlab.analysis.quality.gate). Every threshold has its value and
+# its source: "reference" (a quantile of the reference datasets) or "set" (chosen, with the reason).
+#
+# Reference datasets: pipeline outputs of the trajlab chain, highD (every 10th recording) and exiD (every 3rd
+# recording), all analyses and all roles of trajlab.analysis.quality.gate.GATE_ANALYSES, gated without the reference
+# thresholds. Quantile 0.999 of the window maxima: a criterion fails at most one reference window in a thousand.
+# Only these aggregates are kept; no value of a single event.
+name: gate_thresholds
+max_gap_s:
+  value: 0.25
+  source: set
+  reason: longest time between two positions that still counts as observed; one missing sample of the 10-Hz output
+max_bridged_share:
+  value: 0.2
+  source: set
+  reason: share of a window that may be bridged by a stitching (interpolated, not measured); not derived from data,
+    so run the gate also with 0.5 and 1.0 to show its effect
+view_edge_m:
+  value: 50.0
+  source: set
+  reason: a track that begins or ends this close to the edge of the view begins or ends there (censored, not failed)
+ramp_edge_m:
+  value: 100.0
+  source: set
+  reason: a track that begins (ends) this close to the start (end) of an on-ramp (off-ramp) zone enters (leaves) there
+phantom_range_m:
+  value: 50.0
+  source: set
+  reason: range around the subject in which an appearing or vanishing vehicle breaks the scene; about the lead and
+    lag gaps of interest (1.5 s at 30 m/s)
+absent_range_m:
+  value: 100.0
+  source: set
+  reason: the road this far ahead of (behind) the subject must be in view for "no leader (follower)" to count as
+    absent rather than not observed
+max_lateral_sweep_m:
+  value: 9.292439999999987
+  source: reference
+  reason: p99.9 of the largest lateral sweep within 10 s, highD + exiD (two lane widths, 7.4 m, if that is larger)
+max_length_jump_m:
+  value: 1.0
+  source: set
+  reason: largest jump of the vehicle length within a window (suspected identity switch); about 3.5 sigma of the
+    length difference of one vehicle between two cameras
+min_confidence:
+  value: 0.9
+  source: set
+  reason: a sample counts as lane-confident from this lane_confidence
+min_confident_share:
+  value: 0.96
+  source: reference
+  reason: p0.1 of the share of lane-confident samples per window, exiD (highD has no lane confidence)
+max_abs_acc:
+  value: 3.330609999999997
+  source: reference
+  reason: p99.9 of the window maxima of |acceleration| [m/s^2], highD + exiD
+max_abs_jerk:
+  value: 3.9249999999999994
+  source: reference
+  reason: p99.9 of the window maxima of |jerk| [m/s^3] (from the acceleration over 0.4 s), highD + exiD

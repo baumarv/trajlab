@@ -1,0 +1,13 @@
+# Dataset file: I-24 MOTION. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: i24_motion
+name: I-24 MOTION
+reader: i24motion
+env: TRAJLAB_I24_DIR
+country: US
+frame_rate_hz: 25.0
+lane_source: pipeline
+sites:
+- i24_wb_mm59_28
+- i24_wb_mm62_29
+licence: public (I-24 MOTION terms)

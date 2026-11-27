@@ -1,0 +1,60 @@
+# I-24 MOTION, eastbound corridor (direction +1, travel towards higher mile markers): four main lanes and one zone per
+# auxiliary lane the data show. Read by read_i24motion, which converts the mile markers to pos_lon with the fixed
+# origin I24_ORIGIN_MM (docs/readers.md). Mile markers as in the provider's roadway coordinates (x / 5280 ft, MM 60 =
+# 316 800 ft). zone_mm, visible_from_mm and lane_end_mm are given in the direction of travel (upstream end first).
+#
+# Sources of every zone:
+# - landmarks: auxiliary_information/ramp_and_landmark_layer.csv of I-24 MOTION (INCEPTION v1.0);
+# - ends: lateral occupancy in the data of INCEPTION v1.0, 2022-11-22, eastbound, 07:30-07:40 (free flow, 10 min).
+#   Per 0.01 mi, the histogram of |y| (0.5 ft, smoothed over 2.5 ft) has one peak per lane; the main lanes are the
+#   four consecutive peaks with an even spacing (0.7-1.4 of their mean, the local lane width w). A further peak
+#   0.7-1.6 w beyond the outermost main lane is an auxiliary lane; its positions are those beyond the minimum between
+#   the two peaks. A lane is occupied where more than 2 % of the positions (smoothed over 0.03 mi) lie on it. The
+#   boundary moves with the lanes, so a lateral shift of the whole cross-section at a camera hand-over (as at MM
+#   61.25) or a drift of y does not count positions of a main lane as auxiliary.
+# - visible_from_mm: where the ramp roadway is first in view beside the carriageway (lateral density).
+# Not configured: eb_BR_off (59.12-59.27, landmark layer) lies upstream of the eastbound view, which starts at about
+# MM 59.38. eb_HH_off_B (from 60.19) shows a run of 48 m (60.30-60.33, at most 7 %).
+
+name: i24_eb
+dataset: i24motion
+description: 'I-24 MOTION eastbound corridor (MM 59.4 to 62.8): four main lanes, the weaving lane from the Bell Road
+  on-ramp to the Hickory Hollow off-ramp, the auxiliary lanes of the Hickory Hollow on-ramp and the Old Hickory
+  off-ramp, and the Old Hickory on-ramp before its gore.'
+lane_source: pipeline
+direction: eb
+zones:
+  # Bell Road on-ramp to Hickory Hollow off-ramp (eb_BR_on_start 59.65, eb_HH_off_A_start 59.83, eb_HH_off_A_end
+  # 59.86, landmark layer): one auxiliary lane, occupied 59.52-59.93 (gaps of up to 0.05 mi at camera hand-overs).
+  # The on-ramp roadway runs beside the carriageway from 59.47, before the gore at 59.65.
+  - name: eb_BR_on_HH_off
+    kind: weaving
+    zone_mm: [59.47, 59.93]
+    visible_from_mm: 59.47
+    lane_end_mm: 59.93
+  # Hickory Hollow on-ramp (eb_HH_on_start 60.43, eb_HH_on_end 60.70, landmark layer). Auxiliary lane occupied
+  # 60.44-60.59; the ramp roadway is in view from 60.39.
+  - name: eb_HH_on
+    kind: acceleration
+    zone_mm: [60.39, 60.59]
+    visible_from_mm: 60.39
+    lane_end_mm: 60.59
+  # Old Hickory off-ramp (eb_OH_off_start 61.95, eb_OH_off_end 62.33, landmark layer). Auxiliary lane occupied
+  # 61.90-62.21 (at most 7 % of the positions); the ramp leaves the view after 62.21.
+  - name: eb_OH_off
+    kind: deceleration
+    zone_mm: [61.90, 62.21]
+    visible_from_mm: 61.90
+    lane_end_mm: 62.21
+  # Old Hickory on-ramp (eb_OH_on_start 62.86, landmark layer, beyond the view): the ramp roadway is in view beside
+  # the carriageway from 62.66 and next to lane 1 (an auxiliary lane, up to 20 %) from 62.76 to the end of the view.
+  - name: eb_OH_on
+    kind: on_ramp
+    zone_mm: [62.66, 62.80]
+    visible_from_mm: 62.66
+    lane_end_mm: 62.80
+pipeline:
+  lanes:
+    n_main_lanes: 4
+  kinematics:
+    frame_rate: 25.0

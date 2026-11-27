@@ -1,0 +1,77 @@
+# Processing chain of the ANT 2027 paper (Baumann, Grau, Vortisch, ANT 2027): drone data with heavy goods vehicles.
+# HGV offset per camera view with the robust reading, restricted GMM, HMM with damped conflict resolution and a minimum
+# auxiliary-lane zone length, cascaded stitching (5 stages), Montanino & Punzo kinematics with the cut of
+# uncorrectable track ends, no resampling. Add the site settings (lanes.n_main_lanes, lanes.auxiliary_lane_zones) per
+# site.
+
+perspective:
+  correction: class_offset_empirical_view
+  view_robust_reading: true
+stitching:
+  enabled: true
+  stages:
+  - max_gap_sec: 2.0
+    base_x_error_m: 1.0
+    max_accel_x: 2.0
+    max_decel_x: 6.0
+    base_y_error_m: 0.5
+    max_vy_m_per_s: 0.2
+    max_len_error_m: 1.0
+    y_weight: 10.0
+    absolute_max_lateral_m: 5.0
+  - max_gap_sec: 5.0
+    base_x_error_m: 2.0
+    max_accel_x: 2.0
+    max_decel_x: 3.5
+    base_y_error_m: 1.0
+    max_vy_m_per_s: 0.5
+    max_len_error_m: 2.0
+    y_weight: 6.0
+    absolute_max_lateral_m: 5.0
+  - max_gap_sec: 8.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.75
+    max_decel_x: 1.0
+    base_y_error_m: 1.5
+    max_vy_m_per_s: 1.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 5.0
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+  - max_gap_sec: 11.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.75
+    max_decel_x: 1.0
+    base_y_error_m: 1.5
+    max_vy_m_per_s: 1.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 2.5
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+  - max_gap_sec: 16.0
+    base_x_error_m: 3.0
+    max_accel_x: 0.5
+    max_decel_x: 1.0
+    base_y_error_m: 0.75
+    max_vy_m_per_s: 0.2
+    max_len_error_m: 3.0
+    y_weight: 4.0
+    absolute_max_lateral_m: 1.5
+    speed_weight: 1.0
+    state_window_sec: 1.0
+    max_dv_m_per_s: 3.0
+    max_dv_growth_m_per_s2: 0.25
+kinematics:
+  mp:
+    trim_track_ends_sec: 2.0
+lanes:
+  assignment_method: hmm
+  hmm:
+    conflict_damping: true
+    min_aux_zone_m: 50.0
+resampling:
+  rate_hz: null

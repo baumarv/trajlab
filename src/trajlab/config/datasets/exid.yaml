@@ -1,0 +1,13 @@
+# Dataset file: exiD v2.1. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: exid
+name: exiD v2.1
+reader: exid
+env: TRAJLAB_EXID_DIR
+country: DE
+frame_rate_hz: 25.0
+lane_source: pipeline (lanelet-informed)
+speed_limit:
+  value: 130
+  unit: km/h
+licence: non-commercial, no redistribution

@@ -1,0 +1,10 @@
+# Top-down drone data (highD/exiD-like, near-nadir view): no perspective correction, restricted GMM, HMM with damped
+# conflict resolution and auxiliary-lane zones shorter than 50 m ignored. Lanes and auxiliary-lane zones come from the
+# reader (site_config_from_attrs).
+
+lanes:
+  gmm_model: restricted
+  assignment_method: hmm
+  hmm:
+    conflict_damping: true
+    min_aux_zone_m: 50.0

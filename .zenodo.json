@@ -1,0 +1,15 @@
+{
+  "title": "trajlab: post-processing and analysis of drone-based vehicle trajectories",
+  "upload_type": "software",
+  "version": "2.0.0",
+  "license": "MIT",
+  "description": "Python library for the post-processing of vehicle trajectories from drone and overhead-camera recordings: projection to road coordinates, perspective correction of tall vehicles per camera view, alignment, stitching, kinematic reconstruction, lane geometry and consistent lane assignment, lane-change detection and surrounding vehicles. No trajectory data are included.",
+  "creators": [
+    {
+      "name": "Baumann, Marvin V.",
+      "affiliation": "Karlsruhe Institute of Technology (KIT), Institute for Transport Studies"
+    }
+  ],
+  "keywords": ["vehicle trajectories", "drone data", "lane assignment", "perspective correction", "hidden Markov model"],
+  "notes": "Software accompanying: M. V. Baumann, J. Grau, P. Vortisch, Automated lane assignment for drone-based vehicle trajectories under perspective distortion, Procedia Computer Science (submitted to ANT 2027)."
+}

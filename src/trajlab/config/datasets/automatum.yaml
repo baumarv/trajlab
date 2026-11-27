@@ -1,0 +1,15 @@
+# Dataset file: AUTOMATUM. Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: automatum
+name: AUTOMATUM
+reader: automatum
+env: TRAJLAB_AUTOMATUM_DIR
+country: DE
+frame_rate_hz: 29.97
+lane_source: provider (OpenDRIVE)
+sites:
+- automatum
+speed_limit:
+  value: 130
+  unit: km/h
+licence: CC BY-ND (no derived tables in the repository)

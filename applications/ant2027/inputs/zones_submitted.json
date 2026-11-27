@@ -1,0 +1,11 @@
+{
+  "_comment": "ANT 2027: hand-over zones of the stitching evaluation (stitch_eval.py --zones submitted) behind the submitted numbers (test seeds 11-15: precision 0.995, recall 0.951; re-check on the paper-chain input: 0.995 / 0.948). Produced by seams.py at commit 37f6c30 (2026-10-12: decimation every 3rd sample per track, before the global 10 Hz frame grid of 8e1bb2c and before the perspective safety limit of bd1e87a), and used unchanged by the submitted evaluation (891aad9) and its re-check (8f28600). The current seams.py gives the same zones except site1b_r07 dir2 (888-962 m instead of 838-962 m); the default of stitch_eval.py is the zones of the current seams.csv. Format of 'zones': [recording, sign (+1 dir1 / -1 dir2), s_from_m, s_to_m] along the reference line.",
+  "zones": [
+    ["site1a_r01", 1, 300.0, 1400.0],
+    ["site1b_r02", 1, 912.5, 1287.5],
+    ["site1b_r03", -1, 812.5, 912.5],
+    ["site1b_r04", -1, 862.5, 962.5],
+    ["site1b_r07", -1, 837.5, 962.5],
+    ["site2_r07", -1, 300.0, 1000.0]
+  ]
+}

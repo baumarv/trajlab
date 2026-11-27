@@ -1,0 +1,33 @@
+# ANT 2027 reproduction: paper settings that are not part of the library presets.
+jobs: 8
+figures:
+  # Figures 1 / 2 come in two layouts (A: 55 / 55 mm, B: 76 / 34 mm, 165 mm wide); both are written. The default is
+  # the variant of the submitted paper; the paper sources do not record which one it was, so A is the default.
+  variant: A
+# The text numbers of the paper (reproduce.py --text-numbers): script of text_numbers/ (or steps/ with dir: steps),
+# arguments, environment switches; "jobs: true" appends --jobs. Reference files: expected/private/text_numbers/.
+text_numbers:
+  - {cmd: [seams.py], jobs: true}                                      # seams and fragments (input of the evaluation)
+  # stitching precision / recall (Section 2) on the test seeds 11-15, independent of the seeds 1-3 the stages were
+  # selected on (the script prepends "_" to --tag): zones of the current seams.csv (camera-ready numbers) and the
+  # fixed zones of the submitted numbers (--zones submitted, inputs/zones_submitted.json)
+  - {cmd: [stitch_eval.py, --seeds, "11", "12", "13", "14", "15", --tag, test], jobs: true}
+  - {cmd: [stitch_eval.py, --seeds, "11", "12", "13", "14", "15", --zones, submitted, --tag, test_submitted], jobs: true}
+  # re-check on the input of the processing chain (offset per camera view, robust reading), both zone sets
+  - {cmd: [stitch_eval.py, --seeds, "11", "12", "13", "14", "15", --tag, view], jobs: true, env: {ANT_STITCH_PERSPECTIVE: view}}
+  - {cmd: [stitch_eval.py, --seeds, "11", "12", "13", "14", "15", --zones, submitted, --tag, view_submitted], jobs: true, env: {ANT_STITCH_PERSPECTIVE: view}}
+  - {cmd: [mp_runtime.py, --capture], jobs: true}                      # input tracks of the M&P timing (cache p12/mp_input)
+  - {cmd: [mp_runtime.py], jobs: true}                                 # M&P run time (hardware-dependent; reported only)
+  - {cmd: [groundtruth.py], jobs: true}                                # ground truth exiD / highD / NGSIM (Section 3)
+  - {cmd: [groundtruth.py, --robust], jobs: true}                      # rows "per view, robust" (robust reading of the per-view offset; exiD, highD)
+  - {cmd: [highd_control.py, --recordings, all], jobs: true}           # highD with the same code (Section 5)
+  - {cmd: [direction_measures.py, --jobs, "8"], dir: steps}            # without exclusions: cache p10/swaps.parquet (limitation check 1)
+  - {cmd: [limitation_checks.py], env: {ANT_CHAIN: view}}              # limitations (Section 6); check 5: README
+  - {cmd: [corridor_checks.py]}
+  - {cmd: [direction_measures.py, --jobs, "8"], dir: steps, env: {ANT_EXCLUDE: "1", ANT_HMM_VARIANTS: "1", ANT_L1_WIDTH: "3.5"}}   # lane width in m
+  - {cmd: [direction_measures.py, --jobs, "8"], dir: steps, env: {ANT_EXCLUDE: "1", ANT_HMM_VARIANTS: "1", ANT_L1_WIDTH: "3.75"}}
+  - {cmd: [direction_measures.py, --jobs, "8"], dir: steps, env: {ANT_EXCLUDE: "1", ANT_HMM_VARIANTS: "1", ANT_L1_WIDTH: "4.0"}}
+  - {cmd: [stitch_counts.py]}                                          # facts of the figures (Section 9)
+  - {cmd: [provider_fragments.py]}
+  - {cmd: [provider_fragments.py], env: {ANT_FRAGMENTS_PERSPECTIVE: empirical}}   # text_facts column for the constant offset per direction
+  - {cmd: [text_facts.py], env: {ANT_CHAIN: view}}

@@ -1,0 +1,13 @@
+# Dataset file: DLR Highway Traffic (A39). Reader options, conventions and per-dataset values used by the papers.
+# Speed limits in their native unit (km/h or mph); config.loader.speed_limit_mps converts them as the paper code did.
+key: dlrht
+name: DLR Highway Traffic (A39)
+reader: dlrht
+env:
+- TRAJLAB_DLRHT_ZIP
+- TRAJLAB_DLRHT_DIR
+- TRAJLAB_A39_DIR
+country: DE
+frame_rate_hz: 20.0
+lane_source: pipeline
+licence: see provider

@@ -1,0 +1,18 @@
+name: ngsim_us101
+dataset: ngsim
+description: >-
+  NGSIM US-101 southbound, Los Angeles (CA): five main lanes (provider lanes 1-5), the on-ramp at Ventura Boulevard
+  (provider lane 7), the auxiliary lane (6) and the off-ramp at Cahuenga Boulevard (8), about 640 m (NGSIM US-101
+  metadata documentation). For the preset ngsim.
+source: lane count and ramps from the NGSIM US-101 metadata documentation; zone extent from the data
+lane_source: pipeline
+pipeline:
+  lanes:
+    n_main_lanes: 5
+    auxiliary_lane_zones:
+      # One zone from the on-ramp to the off-ramp: the on-ramp (provider lane 7) joins the auxiliary lane (6), which
+      # leaves as the off-ramp (8), so lane 0 lies right of lane 1 without a gap (on-ramp 152-187 m, auxiliary lane
+      # 189-396 m, off-ramp 400-439 m; 1 % and 99 % quantiles of pos_lon of each provider lane in the 7:50-8:05 am
+      # period). Separate ramp zones would be 35 m and 39 m long, shorter than lanes.hmm.min_aux_zone_m (50 m), and
+      # the HMM would ignore them. read_ngsim reports only the auxiliary lane (189-396 m).
+      - {lon_start: 152.0, lon_end: 439.0, kind: acceleration}

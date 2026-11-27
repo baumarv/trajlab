@@ -1,0 +1,25 @@
+name: automatum
+dataset: automatum
+description: >-
+  AUTOMATUM DATA motorway ramp recordings (A8 Brunnthal Sued, A9 Allersberg, A99 Feldkirchen-Nord; A9 Kinding has no
+  ramp and is excluded). Positions in UTM zone 32 = map frame of staticWorld.xodr + utm_reference (the
+  "UTM-ReferencePoint" of dynamicWorld.json). The reference line and the lanes come from the OpenDRIVE map
+  (processing.lane_geometry.opendrive_site_geometry): the provider lane labels cover two physical lanes at Brunnthal /
+  Feldkirchen-Nord and the provider's onRamp / offRamp typing maps diverges to lane 0 . Licence CC BY-ND 4.0: derived
+  tables stay in the cache.
+source: lane geometry and site classification from the OpenDRIVE maps
+reference: opendrive
+lane_source: geometry
+excluded: [Highway-A9-Kinding]
+recordings:
+  Highway-A8-Brunnthal: {utm_reference: [699247.383764, 5320561.285353]}
+  Highway-A9-Allersberg: {utm_reference: [661334.106289, 5457969.257233]}
+  Highway-A99-FeldkirchenNord: {utm_reference: [705070.210769, 5336433.836800]}
+  Highway-A9-Kinding: {utm_reference: [673705.932151, 5429831.546353]}
+pipeline:
+  # Frenet coordinates (pos_lon / pos_lat) and the geometric lane come with the input (units.automatum_opendrive_unit),
+  # so projection and GMM lanes are skipped; the reference already runs parallel to the lanes, so the road-edge
+  # alignment would only shift pos_lat by the ramp vehicles far to the right. Lane correction: heuristic (its
+  # lane centres come from the data; the HMM needs the centres of the skipped GMM step).
+  alignment: {enabled: false}
+  lanes: {assignment_method: heuristic}

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below and the software version (tag or commit hash) you used."
+title: "trajlab: post-processing and analysis of drone-based vehicle trajectories"
+type: software
+version: 2.0.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/baumarv/trajlab"
+authors:
+  - family-names: Baumann
+    given-names: Marvin V.
+    email: marvin.baumann@kit.edu
+    affiliation: "Karlsruhe Institute of Technology (KIT), Institute for Transport Studies"
+keywords:
+  - vehicle trajectories
+  - drone data
+  - lane assignment
+  - perspective correction
+  - hidden Markov model
+  - traffic data processing
+preferred-citation:
+  type: conference-paper
+  title: "Automated lane assignment for drone-based vehicle trajectories under perspective distortion"
+  authors:
+    - family-names: Baumann
+      given-names: Marvin V.
+    - family-names: Grau
+      given-names: J.
+    - family-names: Vortisch
+      given-names: P.
+  collection-title: "ANT 2027"
+  journal: "Procedia Computer Science"
+  year: 2027
+  # submitted to ANT 2027 (date of the submission follows)
+  status: submitted

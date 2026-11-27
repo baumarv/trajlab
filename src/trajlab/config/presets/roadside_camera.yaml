@@ -1,0 +1,10 @@
+# Oblique roadside cameras (NGSIM-like): no perspective correction (no per-class offset model for oblique views),
+# restricted GMM, HMM with damped conflict resolution; the auxiliary-lane zones of the site are required (they come
+# from the NGSIM reader).
+
+lanes:
+  gmm_model: restricted
+  assignment_method: hmm
+  hmm:
+    conflict_damping: true
+    min_aux_zone_m: 50.0

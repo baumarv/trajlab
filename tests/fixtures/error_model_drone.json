@@ -1,0 +1,78 @@
+{
+  "source": "drone recording at a German freeway site (aggregate fit)",
+  "sigma_lat_m": 0.03714748958810832,
+  "tau_lat_s": 1.5188580377950613,
+  "sigma_lon_m": 0.3689802095197042,
+  "tau_lon_s": 25.78869389539752,
+  "per_group": {
+    "lat/car": {
+      "sigma_m": 0.03679822736529363,
+      "tau_s": 1.4988248844793441
+    },
+    "lat/hgv": {
+      "sigma_m": 0.04551592438663172,
+      "tau_s": 2.154736644090631
+    },
+    "lon/car": {
+      "sigma_m": 0.35378929617254745,
+      "tau_s": 25.33935006132443
+    },
+    "lon/hgv": {
+      "sigma_m": 0.7400641544896284,
+      "tau_s": 32.734333575633606
+    }
+  },
+  "outliers": {
+    "east": {
+      "rate_per_10hz_sample": 0.029400177738687482,
+      "bursts": 1021,
+      "bursts_per_hour_of_track": 336.7506802627601,
+      "burst_length_median_samples": 2.0,
+      "burst_length_p90_samples": 7.0,
+      "amplitude_median_m": 0.03236185338005271,
+      "amplitude_p90_m": 0.24912752009986439
+    },
+    "west": {
+      "rate_per_10hz_sample": 0.07177061663461161,
+      "bursts": 1430,
+      "bursts_per_hour_of_track": 505.16151823213096,
+      "burst_length_median_samples": 3.0,
+      "burst_length_p90_samples": 12.0,
+      "amplitude_median_m": 0.08193819944219172,
+      "amplitude_p90_m": 0.6933958830027789
+    }
+  },
+  "outlier_rate_per_10hz_sample": 0.05058539718664955,
+  "outlier_burst_length_samples": 2.5,
+  "outlier_amplitude_m": 0.05715002641112221,
+  "fragmentation": {
+    "east": {
+      "tracks": 218,
+      "gaps": 0,
+      "gaps_per_track_hour": 0.0,
+      "gap_length_median_s": 0.0,
+      "gap_length_p90_s": 0.0,
+      "track_duration_median_s": 48.9333575,
+      "track_duration_p10_s": 41.0800199
+    },
+    "west": {
+      "tracks": 211,
+      "gaps": 0,
+      "gaps_per_track_hour": 0.0,
+      "gap_length_median_s": 0.0,
+      "gap_length_p90_s": 0.0,
+      "track_duration_median_s": 48.06669,
+      "track_duration_p10_s": 38.133352
+    }
+  },
+  "gaps_per_track_hour": 0.0,
+  "gap_length_median_s": 0.0,
+  "perspective": {
+    "kappa_hgv": 0.03259531302963054,
+    "d_c_m_east_frame": 50.699086671366835,
+    "median_offset_m": {
+      "east": -1.7150000000000003,
+      "west": 0.8249999999999997
+    }
+  }
+}

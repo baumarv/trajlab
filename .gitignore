@@ -1,0 +1,37 @@
+# Bytecode
+__pycache__/
+*.pyc
+
+# Build and packaging artefacts
+*.egg-info/
+build/
+dist/
+docs/build/
+
+# Local environments and tool caches
+.venv/
+.pytest_cache/
+
+# Logs
+*.log
+
+# Generated test output and local caches of external datasets
+tests/plots/
+tests/_dlrht_base_dataset_cache.parquet
+tests/stitching_grid_search_results.csv
+tests/_a39_gt_window_raw.parquet
+tests/_a39_gt_processed_cache.parquet
+tests/a39_gt_grid_search_results.csv
+
+# Local dataset paths (read by trajlab.io.units; never committed)
+configs/datasets_local.json
+
+# Reference papers (copyrighted, kept locally only)
+docs/references/
+
+# Local caches of large raw data
+data/cache/
+data/export/
+
+# Reproduction outputs (applications/*/reproduce.py)
+outputs/

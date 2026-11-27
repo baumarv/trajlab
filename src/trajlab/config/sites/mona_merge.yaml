@@ -1,0 +1,12 @@
+name: mona_merge
+dataset: mona
+description: >-
+  MONA "merge" (Munich, 25 Hz, no lanes, no map): every 30-minute chunk, the direction in which two lanes become
+  one; the left lane ends. Lanes from the lateral position on both sides of the drop; the ending lane is labelled 0
+  like an auxiliary lane.
+source: site configuration of the merging study
+lane_source: lane_drop
+scenario: merge
+pipeline:
+  lanes: {n_main_lanes: 2, auxiliary_lane_zones: []}
+lane_drop: {bin_m: 5.0, min_separation_m: 2.0, min_share: 0.1}
